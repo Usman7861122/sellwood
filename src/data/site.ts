@@ -13,7 +13,7 @@ export const site = {
   bookingUrl: `${OLD}/services/same-day-visit/`,
   contactApi: 'https://6psk5sdtzfz3l2fcogp73ukcpu0sqsdn.lambda-url.us-east-1.on.aws/',
   social: {
-    facebook: 'https://www.facebook.com/p/Sellwood-Medical-Clinic-100063637537414/',
+    facebook: 'https://www.facebook.com/profile.php?id=100063637537414',
     instagram: 'https://www.instagram.com/sellwood.medical.clinic/',
   },
   old: OLD,

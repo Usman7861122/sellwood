@@ -49,9 +49,23 @@ export const handler = async (event) => {
         Body: { Text: { Data: text }, Html: { Data: html } },
       } },
     }));
-    return reply(200, { ok: true });
   } catch (err) {
     console.error('SES error', err);
     return reply(500, { ok: false });
   }
+
+  // Auto-reply to the visitor. A failure here must not break the form.
+  try {
+    const firstName = name.split(' ')[0];
+    const body = `Hello ${firstName},\n\nThank you for contacting Sellwood Medical Clinic. We received your message and will respond within 48 hours.\n\nThis contact form is for general information and questions. It is NOT for appointments, medication requests, or anything clinical or health related.\n\n- To book or change an appointment, call 503-595-9300 or visit https://sellwoodmd.com/appointment/\n- For medication or health questions, please call us or use the Patient Portal.\n- In an emergency, call 911.\n\nSellwood Medical Clinic\n503-595-9300\nhttps://sellwoodmd.com\n`;
+    await ses.send(new SendEmailCommand({
+      FromEmailAddress: `Sellwood Medical Clinic <${FROM}>`,
+      Destination: { ToAddresses: [email] },
+      ReplyToAddresses: [TO[0]],
+      Content: { Simple: { Subject: { Data: 'We received your message - Sellwood Medical Clinic' }, Body: { Text: { Data: body } } } },
+    }));
+  } catch (err) {
+    console.error('Auto-reply error', err);
+  }
+  return reply(200, { ok: true });
 };
