@@ -14,6 +14,7 @@ const groups = [
   { id: 'pediatrics', title: 'Pediatrics', list: providerPages.filter((p) => p.kind === 'ped') },
   { id: 'adult', title: 'Family practice and gynecology', list: providerPages.filter((p) => p.kind !== 'ped') },
 ];
+import ClosedRibbon from '../../components/ui/ClosedRibbon.astro';
 ---
 <PageLayout title="Our Providers | Sellwood Medical Clinic in Portland, OR" description="Meet the pediatricians, nurse practitioners, physician assistants, internist and gynecologist at Sellwood Medical Clinic in Portland and Beaverton, Oregon.">
   <section class="relative overflow-hidden bg-gradient-to-br from-forest via-forest to-ink px-5 pb-24 pt-44 text-cream md:px-10 md:pb-32 md:pt-56">
@@ -38,7 +39,7 @@ const groups = [
             <Reveal client:visible delay={(i % 4) * 0.07}>
               <div class="group flex h-full flex-col overflow-hidden rounded-3xl bg-white/80 shadow-[0_30px_60px_-35px_rgba(36,48,16,.5)] transition-all duration-500 hover:-translate-y-2">
                 <a href={`/providers/${p.slug}/`} class="block">
-                  <div class="aspect-[4/5] overflow-hidden bg-forest/5"><img src={p.photo} alt={`${p.name}, ${p.creds}`} loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" /></div>
+                  <div class="relative aspect-[4/5] overflow-hidden bg-forest/5"><img src={p.photo} alt={`${p.name}, ${p.creds}`} loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />{p.closedToNew && <ClosedRibbon />}</div>
                 </a>
                 <div class="flex flex-1 flex-col p-6">
                   <a href={`/providers/${p.slug}/`}>
@@ -46,7 +47,9 @@ const groups = [
                     <p class="mt-1 text-sm text-ink/70">{p.role}</p>
                   </a>
                   <div class="mt-auto flex flex-col gap-2 pt-5">
-                    {p.locations.map((l) => <a href={l.bookingUrl} target="_blank" rel="noopener" class="btn btn-dark w-full justify-center text-center">{label(l.slug, l.bookingUrl)}</a>)}
+                    {p.closedToNew
+                      ? <p class="rounded-xl bg-maroon/10 px-3 py-2.5 text-center text-xs font-semibold uppercase tracking-[.1em] text-maroon">Closed to new patients</p>
+                      : p.locations.map((l) => <a href={l.bookingUrl} target="_blank" rel="noopener" class="btn btn-dark w-full justify-center text-center">{label(l.slug, l.bookingUrl)}</a>)}
                     <a href={`/providers/${p.slug}/`} class="btn btn-line w-full justify-center text-center">Learn More</a>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import Reveal from '../../islands/Reveal';
+import ClosedRibbon from '../../components/ui/ClosedRibbon.astro';
 import Aura from '../../components/ui/Aura.astro';
 import Contact from '../../components/sections/Contact.astro';
 import { images } from '../../data/images';
@@ -36,8 +37,14 @@ const q = (l: { address: string; city: string }) => encodeURIComponent(`${l.addr
           <p class="mt-8 max-w-xl text-lg leading-relaxed text-cream/80">{p.tagline}</p>
         </Reveal>
         <Reveal client:load delay={0.35}>
+          {p.closedToNew && (
+            <div class="mt-10 max-w-xl rounded-2xl border border-cream/30 bg-cream/10 p-6 backdrop-blur-md">
+              <p class="text-xs font-bold uppercase tracking-[.2em] text-sprout">Closed to new patients</p>
+              <p class="mt-3 text-lg leading-relaxed text-cream/90">Serving patients from across Portland, Beaverton and the greater Portland Metro Area. We are closed for new patients at this time. Please check back for further updates.</p>
+            </div>
+          )}
           <div class="mt-10 flex flex-wrap gap-3">
-            {p.locations.map((l, i) => <a href={l.bookingUrl} target="_blank" rel="noopener" class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`}>{bookLabel(l.slug, l.bookingUrl)} <span class="arrow">→</span></a>)}
+            {!p.closedToNew && p.locations.map((l, i) => <a href={l.bookingUrl} target="_blank" rel="noopener" class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`}>{bookLabel(l.slug, l.bookingUrl)} <span class="arrow">→</span></a>)}
             <a href={site.phoneHref} class="btn btn-ghost">Call {site.phone}</a>
           </div>
         </Reveal>
@@ -61,8 +68,9 @@ const q = (l: { address: string; city: string }) => encodeURIComponent(`${l.addr
         </Reveal>
       </div>
       <Reveal client:load kind="mask">
-        <div class="overflow-hidden rounded-3xl shadow-[0_50px_100px_-40px_rgba(0,0,0,.7)]">
+        <div class="relative overflow-hidden rounded-3xl shadow-[0_50px_100px_-40px_rgba(0,0,0,.7)]">
           <img src={p.photo} alt={`${p.name}, ${p.creds}`} class="aspect-[4/5] w-full object-cover object-top" />
+          {p.closedToNew && <ClosedRibbon />}
         </div>
       </Reveal>
     </div>
@@ -95,7 +103,7 @@ const q = (l: { address: string; city: string }) => encodeURIComponent(`${l.addr
                 <p class="mt-6 text-ink/75">{l.address}<br />{l.city}</p>
                 <p class="mt-4"><a href={site.phoneHref} class="font-display text-2xl text-forest hover:text-olive">{site.phone}</a></p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                  <a href={l.bookingUrl} target="_blank" rel="noopener" class="btn btn-dark">Book here</a>
+                  {!p.closedToNew && <a href={l.bookingUrl} target="_blank" rel="noopener" class="btn btn-dark">Book here</a>}
                   <a href={`https://www.google.com/maps/search/?api=1&query=${q(l)}`} target="_blank" rel="noopener" class="btn btn-line">Directions</a>
                 </div>
               </div>

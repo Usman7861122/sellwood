@@ -19,6 +19,7 @@ export interface ProviderPage {
   kind: 'ped' | 'adult' | 'gyn';
   callName: string; // e.g. "Dr. Schwab"
   tagline: string;
+  closedToNew?: boolean; // not accepting new patients: shows a banner and hides booking buttons
 }
 
 const A = 'https://consumer.scheduling.athena.io/?locationId=3083-';
@@ -240,7 +241,7 @@ const more: ProviderPage[] = [
     services: SV.adultIM, extraServices: EX.adult,
   },
   {
-    slug: 'jenna-murray-md', name: 'Jenna Murray', creds: 'MD', role: 'Gynecologist', kind: 'gyn', callName: 'Dr. Murray', tagline: TAG.gyn,
+    slug: 'jenna-murray-md', name: 'Jenna Murray', creds: 'MD', role: 'Gynecologist', kind: 'gyn', closedToNew: true, callName: 'Dr. Murray', tagline: TAG.gyn,
     title: 'Jenna Murray, MD | Gynecologist in Portland, OR',
     description: 'Meet Jenna Murray, MD, a board-certified gynecologist at Sellwood Medical Clinic in Portland, OR.',
     photo: U + '2025/07/Jenna-Murray-1.png',
