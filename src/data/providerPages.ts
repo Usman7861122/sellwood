@@ -127,7 +127,7 @@ const more: ProviderPage[] = [
     slug: 'kim-vigil-md-faap', name: 'Kim Vigil', creds: 'MD, FAAP', role: 'Pediatrician', kind: 'ped', callName: 'Dr. Vigil', tagline: TAG.ped,
     title: 'Kim Vigil, MD, FAAP | Pediatrician in Portland, OR',
     description: 'Meet Kim Vigil, MD, FAAP, a pediatrician at Sellwood Medical Clinic in Portland, OR, with more than 25 years of experience.',
-    photo: U + '2025/08/2797510.png',
+    photo: '/images/providers/kim-vigil.jpg',
     bio: [
       'Dr. Vigil has more than 25 years of outpatient pediatric experience. She is originally from Fort Worth, Texas, and has lived in Portland since 1999. She began her career in psychiatry before moving into pediatrics, which gives her a strong background in children’s mental health concerns.',
       'She focuses on long-term relationships with patients and their families and on healthy habits such as exercise, nutrition, mindfulness, sleep and limited screen time. She studied biomedical science at Texas A&M University and trained at the University of Texas Health Science Center in San Antonio. She enjoys hiking with her three dogs, biking, and time with family and grandchildren.',
